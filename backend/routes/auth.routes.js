@@ -5,7 +5,7 @@ import protect from "../middlewares/protect.js";
 const authRouter = express.Router()
 
 authRouter.post("/login",login)
-authRouter.post("/logout",logout)
-authRouter.post("/me",protect,me)
+authRouter.get("/logout",logout)
+authRouter.get("/me",protect,me)
 
 export default authRouter;
