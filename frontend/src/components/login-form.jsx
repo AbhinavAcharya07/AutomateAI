@@ -3,6 +3,7 @@ import { FcGoogle } from "react-icons/fc";
 import { Button } from "@/components/ui/button";
 import { signInWithPopup } from "firebase/auth";
 import { auth, googleProvider } from "@/fireBase";
+import {useDispatch} from "react-redux"
 import {
   Card,
   CardContent,
@@ -19,7 +20,10 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {login} from "@/features/auth";
+import { setUserData } from "@/redux/userSlice";
 export function LoginForm({ className, ...props }) {
+
+  const dispatch = useDispatch()
 
   const handleGoogleLogin = async () => {
     try {
@@ -28,6 +32,7 @@ export function LoginForm({ className, ...props }) {
       const token = await result.user.getIdToken();
       const data = await login(token)
       console.log(data)
+      dispatch(setUserData(data))
     } catch (error) {
       // if (error.code === "auth/popup-closed-by-user") return;
     console.error(error);
