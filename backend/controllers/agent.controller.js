@@ -22,7 +22,7 @@ export const createAgent = async (req, res) => {
 
 export const getAllAgents= async(req,res)=>{
     try {
-       const userId = req.user?._Id
+       const userId = req.user?._id ?? req.user?._Id ?? req.user?.id;
         const agents = await Agent.find({
           userId
         })
