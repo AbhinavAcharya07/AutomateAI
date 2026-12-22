@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
 const agentSchema = new mongoose.Schema({
-  useId:{
-  type:mongoose.Schema.Types.ObjectId,
-  ref:"User",
-  required:true
+  userId: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "User",
+  required: true,
 },
  name:{
     type:String,
