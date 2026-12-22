@@ -4,6 +4,7 @@ import connectDB from "./config/db.js";
 import cors from "cors"
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
+import agentRouter from "./routes/agent.routes.js"
 
 dotenv.config();
 
@@ -19,6 +20,7 @@ app.use(cors({
 app.use(cookieParser())
 
 app.use("/api/auth",authRouter)
+app.use("/api/auth",agentRouter)
 
 // app.get('/',(req,res)=>{
 //     res.json({hi:"i am abhi"})
