@@ -1,20 +1,24 @@
 import Agent from "../models/agent.model.js"
 
-export const createAgent= async(req,res)=>{
-    try {
-        const {name,knowledgeBase,instructions,tools} = req.body
-        if(!name || !knowledgeBase || !instructions || !tools){
-            return res.status(400).json({message:"send all details"})
-        }
-        const userId = req.user?._Id
-        const agent = await Agent.create({
-          name,knowledgeBase,instructions,tools,userId
-        })
-        return res.status(201).json(agent)
-    } catch (error) {
-        return res.status(500).json({message:`create agent error ${error}`})
+export const createAgent = async (req, res) => {
+  try {
+    const { name, knowledgeBase, instructions, tools } = req.body;
+    if (!name || !knowledgeBase || !instructions || !Array.isArray(tools)) {
+      return res.status(400).json({ message: "Send all details" });
     }
-}
+    const userId = req.user?._id ?? req.user?._Id;
+    const agent = await Agent.create({
+      name,
+      knowledgeBase,
+      instructions,
+      tools,
+      userId,
+    });
+    return res.status(201).json(agent);
+  } catch (error) {
+    return res.status(500).json({ message: `Create agent error: ${error.message}` });
+  }
+};
 
 export const getAllAgents= async(req,res)=>{
     try {

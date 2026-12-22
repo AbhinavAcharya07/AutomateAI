@@ -20,7 +20,7 @@ app.use(cors({
 app.use(cookieParser())
 
 app.use("/api/auth",authRouter)
-app.use("/api/auth",agentRouter)
+app.use("/api/agent",agentRouter)
 
 // app.get('/',(req,res)=>{
 //     res.json({hi:"i am abhi"})
