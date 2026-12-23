@@ -110,7 +110,7 @@ const Home = () => {
                   aria-label="Open profile menu"
                   className="flex size-9 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.05]"
                 >
-                  {userData?.profilePicture ? <img src={userData.profilePicture} alt="Profile" className="size-full object-cover" /> : <UserRound size={17} className="text-zinc-300" />}
+                  {userData?.profilePicture ? <img src={userData.profilePicture} alt="Profile" referrerPolicy="no-referrer" className="size-full object-cover" /> : <UserRound size={17} className="text-zinc-300" />}
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
