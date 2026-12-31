@@ -36,7 +36,7 @@ const fieldCls =
   "rounded-xl border border-white/10 bg-white/[0.04] text-sm text-white backdrop-blur-xl placeholder:text-zinc-500 focus-visible:border-white/25 focus-visible:ring-0";
 
 const CreateAgents = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [instructions, setInstructions] = useState("");
   const [knowledgeBase, setKnowledgeBase] = useState("");
@@ -55,29 +55,38 @@ const CreateAgents = () => {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  seterror("");
-  setloading(true);
-  try {
-    const data = await createAgent({
-      name,
-      knowledgeBase,
-      instructions,
-      tools,
-    });
-    console.log(data);
-    navigate("/agents");
-  } catch (err) {
-    console.log(err);
-    seterror(
-      err?.response?.data?.message ||
-        err?.message ||
-        "Unable to create agent"
-    );
-  } finally {
-    setloading(false);
-  }
-};
+    e.preventDefault();
+    if (loading) return;
+    seterror("");
+    setloading(true);
+    try {
+      const result = await createAgent({
+        name,
+        knowledgeBase,
+        instructions,
+        tools,
+      });
+      console.log(result);
+
+      const apiError =
+        result?.response?.data?.message || result?.error?.message;
+      if (apiError) {
+        seterror(apiError);
+        return;
+      }
+
+      navigate("/agents");
+    } catch (err) {
+      console.log(err);
+      seterror(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Failed to create agent. Please try again.",
+      );
+    } finally {
+      setloading(false);
+    }
+  };
 
   return (
     <div className="relative min-h-screen bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,#2b2f3a_0%,#191b21_55%,#121317_100%)] text-white">
@@ -118,9 +127,10 @@ const CreateAgents = () => {
             </p>
           </div>
 
-          <form 
-          onSubmit={handleSubmit}
-          className={`space-y-7 rounded-3xl p-5 sm:p-7 ${darkPanel}`}>
+          <form
+            onSubmit={handleSubmit}
+            className={`space-y-7 rounded-3xl p-5 sm:p-7 ${darkPanel}`}
+          >
             <section className="space-y-5">
               <div>
                 <label
@@ -191,7 +201,10 @@ const CreateAgents = () => {
                   return (
                     <button
                       key={t.id}
-                      onClick={(e) =>{ e.preventDefault(); toggleTool(t.id)}}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        toggleTool(t.id);
+                      }}
                       type="button"
                       className={`flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition ${
                         index !== 0 ? "border-t border-white/[0.08]" : ""
@@ -237,7 +250,9 @@ const CreateAgents = () => {
                 type="button"
                 variant="ghost"
                 className="rounded-xl text-xs text-zinc-400 hover:bg-white/10 hover:text-white"
-                onClick={()=>{navigate("/")}}
+                onClick={() => {
+                  navigate("/");
+                }}
               >
                 Cancel
               </Button>
@@ -246,7 +261,7 @@ const CreateAgents = () => {
                 disabled={loading}
                 className="h-10 rounded-xl bg-white px-5 text-xs font-medium text-zinc-900 hover:bg-zinc-200"
               >
-                {loading?"Creating...":"Create Agent"}
+                {loading ? "Creating..." : "Create Agent"}
               </Button>
             </div>
           </form>
