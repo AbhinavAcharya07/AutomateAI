@@ -59,13 +59,17 @@ const CreateAgents = () => {
   seterror("");
   setloading(true);
   try {
-    const data = await createAgent({
+    const result = await createAgent({
       name,
       knowledgeBase,
       instructions,
       tools,
     });
-    console.log(data);
+    console.log(result);
+    if(result?.response?.data?.message){
+      seterror(result?.response?.data?.message)
+      return
+    }
     navigate("/agents");
   } catch (err) {
     console.log(err);

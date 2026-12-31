@@ -11,7 +11,7 @@ export const createAgent = async ({ name, knowledgeBase, instructions, tools }) 
     return data;
   } catch (error) {
     console.error("Create agent API error:", error);
-    throw error;
+    return error
   }
 };
 
